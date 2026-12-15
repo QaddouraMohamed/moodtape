@@ -3,7 +3,7 @@ CREATE TABLE playlists (
     name VARCHAR(50) NOT NULL,
     creator_pseudo VARCHAR(100) NOT NULL,
     mood VARCHAR(20) CHECK (mood IN ('study', 'gym', 'chill', 'road_trip', 'party')),
-    privacy VARCHAR(20) CHECK (privacy IN ('public', 'private')),
+    privacy VARCHAR(20) DEFAULT 'public' CHECK (privacy IN ('public', 'private')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
