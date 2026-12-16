@@ -24,3 +24,15 @@ SELECT * FROM tracks WHERE title LIKE '%night%';
 SELECT * FROM tracks WHERE genre = 'rock' OR genre = 'rap' OR genre = 'pop';
 --show playlists by mood and privacy
 SELECT * FROM playlists WHERE mood = 'study' AND privacy = 'private';
+
+--level 3:
+--select tracks order by release year
+SELECT * FROM tracks ORDER BY release_year ASC;
+--select top 5 most listened tracks
+SELECT * FROM tracks ORDER BY listens_number DESC LIMIT 5;
+--select 3 shortest tracks
+SELECT * FROM tracks ORDER BY duration ASC LIMIT 3;
+--select tracks order by genre title
+SELECT * FROM tracks ORDER BY genre ASC, title ASC;
+--select tracks 10 most recently added
+SELECT * FROM tracks ORDER BY date_of_add desc limit 10;
