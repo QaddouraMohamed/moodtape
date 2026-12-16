@@ -51,3 +51,14 @@ SELECT SUM(duration) / 60 AS Total_duration FROM tracks;
 --select_count_tracks_playlist_1
 SELECT COUNT(*) AS Playlist1_tracks FROM tracks WHERE playlist_id = 1;
 
+--level 5:
+--select_count_tracks_by_genre
+SELECT genre, COUNT(*) AS Tracks_count FROM tracks GROUP BY genre;
+--select_sum_listens_by_artist
+SELECT artist, SUM(listens_number) AS Listens_number FROM tracks GROUP BY artist ORDER BY Listens_number DESC;
+--select_genres_having_count
+SELECT genre FROM tracks GROUP BY genre HAVING COUNT(*) >= 3;
+--select_count_tracks_by_playlist
+SELECT playlist_id, COUNT(*) AS tracks_count FROM tracks GROUP BY playlist_id;
+--select_playlists_having_count
+SELECT playlist_id FROM tracks GROUP BY playlist_id HAVING COUNT(*) >= 5;
