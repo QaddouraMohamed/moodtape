@@ -36,3 +36,18 @@ SELECT * FROM tracks ORDER BY duration ASC LIMIT 3;
 SELECT * FROM tracks ORDER BY genre ASC, title ASC;
 --select tracks 10 most recently added
 SELECT * FROM tracks ORDER BY date_of_add desc limit 10;
+
+--level 4:
+--select count tracks
+SELECT COUNT(*) as total_tracks from tracks;
+--select avg duration in seconds and minutes
+SELECT AVG(duration) AS Average_in_seconds, ROUND(AVG(duration) / 60) as Average_in_minutes FROM tracks;
+--select_max_min_duration
+SELECT MAX(duration) AS Longest_track, MIN(duration) AS Shortest_track FROM tracks;
+--select_sum_listens
+SELECT SUM(listens_number) AS Listens_sum from tracks;
+--select_total_duration_minutes
+SELECT SUM(duration) / 60 AS Total_duration FROM tracks;
+--select_count_tracks_playlist_1
+SELECT COUNT(*) AS Playlist1_tracks FROM tracks WHERE playlist_id = 1;
+
